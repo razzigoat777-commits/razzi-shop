@@ -1,0 +1,344 @@
+
+/* =========================================
+   RAZZI SHOP — PREMIUM RESPONSIVE HEADER
+   DARK MODE + WHITE MODE
+========================================= */
+
+.top-strip {
+  width: 100%;
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 12px;
+  background: var(--shop-surface-2, #111);
+  color: var(--shop-text, #fff);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-align: center;
+  border-bottom: 1px solid var(--shop-border, transparent);
+}
+
+.header {
+  width: calc(100% - 70px);
+  max-width: 1500px;
+  min-height: 76px;
+  margin: 18px auto;
+  padding: 0 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  position: relative;
+  z-index: 50;
+  background: var(--shop-header-bg, #090909);
+  border: 1px solid var(--shop-border-strong, #303030);
+  border-radius: 17px;
+  color: var(--shop-text, #fff);
+  box-shadow: var(--shop-shadow, none);
+  transition: background-color .3s ease, border-color .3s ease, color .3s ease, box-shadow .3s ease;
+}
+
+/* LOGO */
+
+.logo {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--shop-text, #fff);
+  text-decoration: none;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  white-space: nowrap;
+}
+
+.logo-word-one,
+.logo-word-two {
+  color: inherit;
+}
+
+.header-brand-image {
+  display: block;
+  width: auto;
+  max-width: 150px;
+  height: 43px;
+  object-fit: contain;
+}
+
+/* NAVIGATION */
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  flex: 1;
+}
+
+.nav a {
+  color: var(--shop-text-secondary, #bdbdbd);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color .2s ease;
+  white-space: nowrap;
+}
+
+.nav a:hover,
+.nav a:focus-visible {
+  color: var(--shop-accent, #e32636);
+}
+
+/* HEADER ACTIONS */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 17px;
+  flex: 0 0 auto;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  flex-direction: row-reverse;
+  gap: 8px;
+  color: var(--shop-text, #fff);
+}
+
+.search-box input {
+  width: 0;
+  min-width: 0;
+  padding: 0;
+  opacity: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--shop-text, #fff);
+  font-size: 12px;
+  transition: width .25s ease, opacity .25s ease;
+}
+
+.search-box:focus-within input,
+.search-box:hover input {
+  width: 125px;
+  opacity: 1;
+  padding: 5px 0;
+}
+
+.search-box input::placeholder {
+  color: var(--shop-text-muted, #888);
+}
+
+/* BUTTONS */
+
+.login-button,
+.cart-button,
+.admin-header-logo,
+.theme-toggle-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 5px;
+  border: none;
+  background: transparent;
+  color: var(--shop-text, #fff);
+}
+
+.login-button,
+.cart-button,
+.theme-toggle-button {
+  cursor: pointer;
+  transition: color .2s ease, transform .2s ease, background-color .2s ease;
+}
+
+.login-button:hover,
+.cart-button:hover,
+.theme-toggle-button:hover {
+  color: var(--shop-accent, #e32636);
+  transform: translateY(-1px);
+}
+
+.theme-toggle-button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--shop-border-strong, #303030);
+  border-radius: 50%;
+  background: var(--shop-surface-2, transparent);
+}
+
+.theme-toggle-button:hover {
+  background: var(--shop-surface-3, #202020);
+}
+
+.cart-count {
+  position: absolute;
+  top: -5px;
+  right: -7px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  background: var(--shop-accent, #e32636);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.admin-header-logo {
+  color: var(--shop-text, #fff);
+}
+
+.admin-header-logo:hover {
+  color: var(--shop-accent, #e32636);
+}
+
+.mobile-menu {
+  display: none;
+  border: none;
+  background: transparent;
+  color: var(--shop-text, #fff);
+  cursor: pointer;
+}
+
+.mobile-menu:hover {
+  color: var(--shop-accent, #e32636);
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+  .header {
+    width: calc(100% - 30px);
+    gap: 15px;
+    padding: 0 18px;
+  }
+
+  .nav {
+    gap: 15px;
+  }
+
+  .nav a {
+    font-size: 12px;
+  }
+
+  .header-actions {
+    gap: 12px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .top-strip {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .header {
+    width: calc(100% - 24px);
+    min-height: 65px;
+    margin: 12px auto;
+    padding: 0 15px;
+    gap: 12px;
+  }
+
+  .mobile-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+    order: 3;
+  }
+
+  .logo {
+    font-size: 23px;
+    order: 1;
+  }
+
+  .header-brand-image {
+    max-width: 115px;
+    height: 35px;
+  }
+
+  .header-actions {
+    margin-left: auto;
+    gap: 10px;
+    order: 2;
+  }
+
+  .nav {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    padding: 18px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    background: var(--shop-header-bg, #090909);
+    border: 1px solid var(--shop-border-strong, #303030);
+    border-radius: 13px;
+    box-shadow: var(--shop-shadow, none);
+  }
+
+  .nav.nav-open {
+    display: flex;
+  }
+
+  .nav a {
+    color: var(--shop-text-secondary, #bdbdbd);
+    font-size: 14px;
+  }
+
+  .nav a:hover,
+  .nav a:focus-visible {
+    color: var(--shop-accent, #e32636);
+  }
+
+  .search-box:focus-within input,
+  .search-box:hover input {
+    width: 90px;
+  }
+
+  .admin-header-logo {
+    display: none;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 390px) {
+  .header {
+    padding: 0 10px;
+    gap: 7px;
+  }
+
+  .header-actions {
+    gap: 7px;
+  }
+
+  .logo {
+    font-size: 20px;
+  }
+
+  .header-brand-image {
+    max-width: 95px;
+    height: 31px;
+  }
+
+  .theme-toggle-button {
+    width: 30px;
+    height: 30px;
+  }
+}

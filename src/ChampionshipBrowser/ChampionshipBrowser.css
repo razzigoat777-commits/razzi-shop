@@ -1,0 +1,733 @@
+
+.championship-browser {
+  width: 100%;
+  padding: 0 4% 35px;
+  color: var(--shop-text, #fff);
+  background: var(--shop-bg, #090909);
+  overflow: hidden;
+}
+
+.championship-hero {
+  position: relative;
+  min-height: 190px;
+  padding: 38px 2%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, var(--shop-bg, #090909), transparent),
+    radial-gradient(ellipse at 78% 50%, color-mix(in srgb, var(--shop-accent, #e32636) 12%, transparent), transparent 48%),
+    var(--shop-bg, #090909);
+  border-bottom: 1px solid var(--shop-border, #252525);
+}
+
+.championship-hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.championship-eyebrow {
+  margin: 0 0 12px;
+  color: var(--shop-accent, #e32636);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2.5px;
+}
+
+.championship-hero h2 {
+  margin: 0;
+  color: var(--shop-text, #fff);
+  font-size: clamp(30px, 5vw, 57px);
+  font-weight: 1000;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+.championship-hero h2 span {
+  color: var(--shop-accent, #e32636);
+}
+
+.championship-subtitle {
+  margin: 13px 0 0;
+  color: var(--shop-text-secondary, #ccc);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.championship-hero-icon {
+  width: 82px;
+  height: 82px;
+  margin-right: 5%;
+  display: grid;
+  place-items: center;
+  color: var(--shop-accent, #e32636);
+  background: color-mix(in srgb, var(--shop-accent, #e32636) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--shop-accent, #e32636) 35%, transparent);
+  border-radius: 50%;
+  box-shadow: 0 0 35px color-mix(in srgb, var(--shop-accent, #e32636) 12%, transparent);
+}
+
+/* MAIN PANEL */
+
+.championship-panel {
+  position: relative;
+  z-index: 2;
+  margin-top: -1px;
+  padding: 20px 22px 25px;
+  background: var(--shop-surface, #121212);
+  border: 1px solid var(--shop-border, #303030);
+  border-radius: 14px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.12);
+}
+
+.championship-panel-heading {
+  min-height: 38px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  border-bottom: 1px solid var(--shop-border, #292929);
+}
+
+.championship-panel-heading h3 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--shop-text, #fff);
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.heading-red-line {
+  width: 5px;
+  height: 28px;
+  display: inline-block;
+  background: var(--shop-accent, #e32636);
+  border-radius: 5px;
+}
+
+.competition-total {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--shop-text-muted, #aaa);
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.competition-total svg {
+  color: var(--shop-accent, #e32636);
+}
+
+/* ONE HORIZONTAL BAR: LEAGUES + CUPS */
+
+
+.all-competitions-list {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 8px 2px 14px;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  touch-action: pan-y;
+  scroll-behavior: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--shop-accent, #e32636) var(--shop-border, #252525);
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.all-competitions-list.is-dragging {
+  cursor: grabbing;
+  scroll-behavior: auto;
+  scroll-snap-type: none;
+}
+
+
+.all-competitions-list::-webkit-scrollbar {
+  height: 6px;
+}
+
+.all-competitions-list::-webkit-scrollbar-track {
+  background: var(--shop-border, #252525);
+  border-radius: 10px;
+}
+
+.all-competitions-list::-webkit-scrollbar-thumb {
+  background: var(--shop-accent, #e32636);
+  border-radius: 10px;
+}
+
+.all-competitions-list::-webkit-scrollbar-thumb:hover {
+  filter: brightness(1.15);
+}
+
+
+/* LEAGUE CARDS */
+
+.league-card {
+  position: relative;
+  flex: 0 0 150px;
+  width: 150px;
+  min-width: 150px;
+  min-height: 165px;
+  padding: 13px 8px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: var(--shop-text, #fff);
+  background: var(--shop-surface-2, #171717);
+  border: 1px solid var(--shop-border, #303030);
+  border-radius: 10px;
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.league-card::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  content: "";
+  background: var(--shop-accent, #e32636);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.league-card:hover {
+  z-index: 1;
+  background: var(--shop-input-bg, #222);
+  border-color: color-mix(in srgb, var(--shop-accent, #e32636) 70%, transparent);
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+}
+
+.league-card:hover::before,
+.league-card.active::before {
+  transform: scaleX(1);
+}
+
+.league-card.active {
+  background: var(--shop-surface, #252020);
+  border-color: var(--shop-accent, #e32636);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--shop-accent, #e32636) 12%, transparent),
+    0 8px 25px color-mix(in srgb, var(--shop-accent, #e32636) 10%, transparent);
+}
+
+.league-emblem {
+  width: 78px;
+  height: 78px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  color: var(--shop-text, #fff);
+  background: var(--shop-input-bg, #202020);
+  border: 1px solid var(--shop-border-strong, #343434);
+  border-radius: 9px;
+  transition:
+    transform 0.35s ease,
+    background 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.league-emblem img {
+  width: 100%;
+  height: 100%;
+  padding: 9px;
+  object-fit: contain;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  transition: transform 0.35s ease;
+}
+
+.league-fallback {
+  color: var(--shop-text, #fff);
+  font-size: 20px;
+  font-weight: 1000;
+  letter-spacing: -1px;
+}
+
+.league-card:hover .league-emblem,
+.league-card.active .league-emblem {
+  background: var(--shop-surface, #292020);
+  border-color: color-mix(in srgb, var(--shop-accent, #e32636) 50%, transparent);
+  transform: scale(1.05);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--shop-accent, #e32636) 14%, transparent);
+}
+
+.league-card:hover .league-emblem img,
+.league-card.active .league-emblem img {
+  transform: scale(1.08);
+}
+
+.league-name {
+  width: 100%;
+  overflow: hidden;
+  color: var(--shop-text, #fff);
+  font-size: 11px;
+  font-weight: 900;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.league-team-count {
+  color: var(--shop-text-muted, #888);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.league-active-line {
+  position: absolute;
+  right: 25%;
+  bottom: 0;
+  left: 25%;
+  height: 2px;
+  background: var(--shop-accent, #e32636);
+  border-radius: 5px 5px 0 0;
+}
+
+/* TEAMS */
+
+.teams-area {
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--shop-border, #303030);
+  animation: teamsAppear 0.35s ease;
+}
+
+@keyframes teamsAppear {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.teams-heading {
+  margin-bottom: 17px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.teams-heading p {
+  margin: 0 0 6px;
+  color: var(--shop-accent, #e32636);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.7px;
+}
+
+.teams-heading h3 {
+  margin: 0;
+  color: var(--shop-text, #fff);
+  font-size: 21px;
+  font-weight: 950;
+}
+
+.teams-heading h3 span {
+  color: var(--shop-text-muted, #888);
+}
+
+.teams-count {
+  padding: 8px 12px;
+  color: var(--shop-text-secondary, #ccc);
+  background: var(--shop-surface-2, #1a1a1a);
+  border: 1px solid var(--shop-border, #333);
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.teams-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+  gap: 10px;
+}
+
+.team-card {
+  position: relative;
+  min-width: 0;
+  min-height: 118px;
+  padding: 13px 8px 11px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: var(--shop-text-secondary, #ccc);
+  background: var(--shop-surface-2, #141414);
+  border: 1px solid var(--shop-border, #2c2c2c);
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.team-card:hover {
+  color: var(--shop-text, #fff);
+  background: var(--shop-input-bg, #202020);
+  border-color: var(--shop-accent, #e32636);
+  transform: translateY(-3px);
+}
+
+.team-card.selected {
+  color: var(--shop-text, #fff);
+  background: var(--shop-surface, #211719);
+  border-color: var(--shop-accent, #e32636);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--shop-accent, #e32636) 15%, transparent);
+}
+
+.team-logo {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  color: var(--shop-text-muted, #888);
+}
+
+.team-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.all-teams-logo {
+  color: var(--shop-text-secondary, #ddd);
+}
+
+.team-name {
+  max-width: 100%;
+  overflow: hidden;
+  color: inherit;
+  font-size: 10px;
+  font-weight: 900;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.team-arrow {
+  position: absolute;
+  top: 8px;
+  right: 7px;
+  color: var(--shop-text-muted, #888);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.team-card:hover .team-arrow,
+.team-card.selected .team-arrow {
+  opacity: 1;
+  color: var(--shop-accent, #e32636);
+}
+
+.no-teams-message {
+  padding: 22px;
+  color: var(--shop-text-secondary, #999);
+  background: var(--shop-surface-2, #141414);
+  border: 1px solid var(--shop-border, #292929);
+  border-radius: 8px;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* LOADING */
+
+.championship-loading {
+  padding-top: 30px;
+  padding-bottom: 30px;
+  color: var(--shop-text-secondary, #aaa);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.championship-loading-dot {
+  width: 7px;
+  height: 7px;
+  margin-right: 9px;
+  display: inline-block;
+  background: var(--shop-accent, #e32636);
+  border-radius: 50%;
+  animation: loadingPulse 1s infinite alternate;
+}
+
+@keyframes loadingPulse {
+  from {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+  .league-card {
+    flex-basis: 140px;
+    width: 140px;
+    min-width: 140px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .championship-browser {
+    padding: 0 3% 25px;
+  }
+
+  .championship-hero {
+    min-height: 145px;
+    padding: 25px 3%;
+  }
+
+  .championship-eyebrow {
+    font-size: 8px;
+  }
+
+  .championship-hero h2 {
+    font-size: clamp(27px, 8vw, 39px);
+    letter-spacing: -1.5px;
+  }
+
+  .championship-subtitle {
+    max-width: 260px;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .championship-hero-icon {
+    width: 48px;
+    height: 48px;
+    margin-right: 0;
+  }
+
+  .championship-hero-icon svg {
+    width: 22px;
+  }
+
+  .championship-panel {
+    padding: 15px 11px 18px;
+    border-radius: 10px;
+  }
+
+  .championship-panel-heading {
+    align-items: flex-start;
+  }
+
+  .championship-panel-heading h3 {
+    font-size: 13px;
+  }
+
+  .competition-total {
+    font-size: 8px;
+  }
+
+  .all-competitions-list {
+    gap: 9px;
+    padding-bottom: 12px;
+    touch-action: pan-x pan-y;
+  }
+
+  .league-card {
+    flex-basis: 125px;
+    width: 125px;
+    min-width: 125px;
+    min-height: 125px;
+    padding: 9px 5px;
+    gap: 7px;
+  }
+
+  .league-emblem {
+    width: 57px;
+    height: 57px;
+  }
+
+  .league-emblem img {
+    padding: 6px;
+  }
+
+  .league-fallback {
+    font-size: 16px;
+  }
+
+  .league-name {
+    font-size: 9px;
+  }
+
+  .league-team-count {
+    font-size: 8px;
+  }
+
+  .teams-area {
+    margin-top: 19px;
+    padding-top: 17px;
+  }
+
+  .teams-heading h3 {
+    font-size: 16px;
+  }
+
+  .teams-count {
+    padding: 6px 8px;
+    font-size: 8px;
+  }
+
+  .teams-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .team-card {
+    min-height: 96px;
+    padding: 9px 5px;
+    gap: 7px;
+  }
+
+  .team-logo {
+    width: 43px;
+    height: 43px;
+  }
+
+  .team-name {
+    font-size: 9px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .championship-browser *,
+  .championship-browser *::before,
+  .championship-browser *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* FORCE ALL COMPETITIONS INTO ONE HORIZONTAL ROW */
+
+.championship-panel {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.all-competitions-list {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  white-space: nowrap;
+  gap: 12px;
+  touch-action: pan-x pan-y;
+}
+
+.all-competitions-list .league-card {
+  display: flex;
+  flex: 0 0 150px !important;
+  width: 150px;
+  min-width: 150px !important;
+  max-width: 150px;
+  flex-shrink: 0 !important;
+}
+
+@media (max-width: 600px) {
+  .all-competitions-list .league-card {
+    flex: 0 0 125px !important;
+    width: 125px;
+    min-width: 125px !important;
+    max-width: 125px;
+  }
+}/* ALL CLUBS IN ONE HORIZONTAL ROW */
+
+.teams-list {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+  gap: 12px;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  padding: 5px 2px 14px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--shop-accent, #e32636) var(--shop-border, #252525);
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
+}
+
+.teams-list::-webkit-scrollbar {
+  height: 6px;
+}
+
+.teams-list::-webkit-scrollbar-track {
+  background: var(--shop-border, #252525);
+  border-radius: 10px;
+}
+
+.teams-list::-webkit-scrollbar-thumb {
+  background: var(--shop-accent, #e32636);
+  border-radius: 10px;
+}
+
+.teams-list .team-card {
+  flex: 0 0 125px !important;
+  width: 125px;
+  min-width: 125px !important;
+  max-width: 125px;
+  flex-shrink: 0 !important;
+}
+
+@media (max-width: 600px) {
+  .teams-list {
+    gap: 9px;
+  }
+
+  .teams-list .team-card {
+    flex: 0 0 105px !important;
+    width: 105px;
+    min-width: 105px !important;
+    max-width: 105px;
+    min-height: 100px;
+  }
+}

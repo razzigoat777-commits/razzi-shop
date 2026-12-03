@@ -1,0 +1,384 @@
+
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap");
+
+.nts-page {
+  width: 100%;
+  color: #f5f5f5;
+  font-family: "DM Sans", sans-serif;
+  padding: 10px 0 35px;
+}
+
+.nts-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.nts-eyebrow {
+  color: #e32636;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.nts-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 800 27px Outfit, sans-serif;
+  margin: 9px 0;
+}
+
+.nts-heading p {
+  color: #999;
+  font-size: 13px;
+  margin: 0;
+}
+
+.nts-refresh {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 15px;
+  border: 1px solid #333;
+  border-radius: 8px;
+  background: #191919;
+  color: #eee;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.nts-refresh:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.nts-toolbar {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) repeat(3, minmax(130px, 190px));
+  gap: 10px;
+  margin: 25px 0 15px;
+}
+
+.nts-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 0 12px;
+  border: 1px solid #333;
+  border-radius: 8px;
+  background: #191919;
+  color: #999;
+}
+
+.nts-search input,
+.nts-toolbar select {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #333;
+  border-radius: 8px;
+  outline: none;
+  background: #191919;
+  color: #eee;
+  font: 500 12px "DM Sans", sans-serif;
+}
+
+.nts-search input {
+  padding-left: 0;
+  border: 0;
+  background: transparent;
+}
+
+.nts-toolbar select:focus {
+  border-color: #e32636;
+}
+
+.nts-results {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 20px 0 15px;
+  color: #999;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.nts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.nts-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #292929;
+  border-radius: 11px;
+  background: #111;
+  transition: transform .2s, border-color .2s;
+}
+
+.nts-card:hover {
+  transform: translateY(-3px);
+  border-color: #555;
+}
+
+.nts-card-image {
+  position: relative;
+  height: 260px;
+  overflow: hidden;
+  background: #080808;
+}
+
+.nts-main-image {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.nts-main-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .35s;
+}
+
+.nts-card:hover .nts-main-image img {
+  transform: scale(1.035);
+}
+
+.nts-main-image span {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 7px 9px;
+  border-radius: 5px;
+  background: #090909d9;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.nts-kit-type,
+.nts-photo-count {
+  position: absolute;
+  top: 10px;
+  padding: 6px 8px;
+  border-radius: 5px;
+  background: #111d;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 800;
+  pointer-events: none;
+}
+
+.nts-kit-type {
+  left: 10px;
+  background: #e32636;
+}
+
+.nts-photo-count {
+  right: 10px;
+}
+
+.nts-no-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #555;
+}
+
+.nts-card-body {
+  padding: 15px;
+}
+
+.nts-confederation {
+  color: #e35a64;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.nts-card-body h3 {
+  margin: 6px 0 12px;
+  font: 700 19px Outfit, sans-serif;
+}
+
+.nts-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nts-card-meta span {
+  padding: 6px 9px;
+  border-radius: 5px;
+  background: #202020;
+  color: #bbb;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.nts-thumbnails {
+  display: flex;
+  gap: 8px;
+  margin-top: 13px;
+}
+
+.nts-thumbnails button {
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #333;
+  border-radius: 6px;
+  background: #080808;
+  cursor: zoom-in;
+}
+
+.nts-thumbnails img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.nts-empty {
+  min-height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  padding: 25px;
+  border: 1px dashed #333;
+  border-radius: 10px;
+  background: #111;
+  color: #777;
+  text-align: center;
+  font-size: 12px;
+}
+
+.nts-empty strong {
+  color: #eee;
+  font-size: 15px;
+}
+
+.nts-empty span {
+  color: #888;
+}
+
+.nts-error strong {
+  color: #ff8b94;
+}
+
+.nts-error button {
+  margin-top: 8px;
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 7px;
+  background: #e32636;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.nts-lightbox {
+  position: fixed;
+  z-index: 99999;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 35px;
+  background: #000e;
+  cursor: zoom-out;
+}
+
+.nts-lightbox > img {
+  max-width: min(100%, 1000px);
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: 8px;
+  cursor: default;
+}
+
+.nts-lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #555;
+  border-radius: 50%;
+  background: #181818;
+  color: #fff;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.nts-spin {
+  animation: nts-spin 1s linear infinite;
+}
+
+@keyframes nts-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 950px) {
+  .nts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nts-toolbar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .nts-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .nts-heading h2 {
+    font-size: 22px;
+  }
+
+  .nts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nts-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .nts-card-image {
+    height: 290px;
+  }
+
+  .nts-results {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .nts-lightbox {
+    padding: 15px;
+  }
+}

@@ -1,0 +1,108 @@
+
+/* ==================================
+   RAZZI SHOP — CATEGORY NAVIGATION
+   DARK MODE + WHITE MODE
+   DYNAMIC DASHBOARD ACCENT COLOR
+================================== */
+
+.shop-category-nav {
+  --nav-accent: var(--shop-accent, #e32636);
+
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(20px, 4vw, 65px);
+  min-height: 62px;
+  padding: 10px 25px;
+  background: var(--shop-surface, #101010);
+  border-bottom: 1px solid var(--shop-border-strong, #292929);
+  box-shadow: 0 5px 18px rgba(0,0,0,.2);
+  transition: background .25s ease, border-color .25s ease;
+}
+
+.shop-category-nav button {
+  position: relative;
+  height: 42px;
+  padding: 0 3px;
+  border: 0;
+  background: transparent;
+  color: var(--shop-text-secondary, #aaa);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.3px;
+  white-space: nowrap;
+  transition: color .2s;
+}
+
+.shop-category-nav button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--nav-accent);
+  transform: scaleX(0);
+  transition: transform .25s;
+}
+
+.shop-category-nav button:hover,
+.shop-category-nav button.active {
+  color: var(--shop-text, #fff);
+}
+
+.shop-category-nav button:hover {
+  color: var(--nav-accent);
+}
+
+.shop-category-nav button.active {
+  color: var(--nav-accent);
+}
+
+.shop-category-nav button.active::after {
+  transform: scaleX(1);
+}
+
+.shop-category-nav button:focus-visible {
+  outline: 2px solid var(--nav-accent);
+  outline-offset: 5px;
+  border-radius: 2px;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .shop-category-nav {
+    gap: 20px;
+  }
+
+  .shop-category-nav button {
+    font-size: 9px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .shop-category-nav {
+    position: relative;
+    top: auto;
+    justify-content: flex-start;
+    gap: 24px;
+    min-height: 55px;
+    padding: 5px 15px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .shop-category-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .shop-category-nav button {
+    flex-shrink: 0;
+  }
+}

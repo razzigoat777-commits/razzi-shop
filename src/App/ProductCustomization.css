@@ -1,0 +1,54 @@
+
+/* ==================================
+   RAZZI SHOP — PRODUCT CUSTOMIZATION
+   DARK MODE + WHITE MODE
+================================== */
+
+.custom-field {
+  width: 100%;
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.custom-field label {
+  color: var(--shop-text, #f5f5f5);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.custom-field input,
+.custom-field select {
+  width: 100%;
+  min-height: 45px;
+  padding: 12px 14px;
+  background: var(--shop-input-bg, #111);
+  border: 1px solid var(--shop-border-strong, #333);
+  border-radius: 0;
+  outline: none;
+  color: var(--shop-text, #f5f5f5);
+  font-size: 13px;
+  transition: border-color .2s ease, background .25s ease, color .25s ease;
+}
+
+.custom-field input:focus,
+.custom-field select:focus {
+  border-color: var(--shop-accent, #e32636);
+}
+
+.custom-field input::placeholder {
+  color: var(--shop-text-muted, #666);
+}
+
+.custom-field select option {
+  background: var(--shop-surface, #111);
+  color: var(--shop-text, #f5f5f5);
+}
+
+.custom-field small {
+  color: var(--shop-text-secondary, #888);
+  font-size: 11px;
+}

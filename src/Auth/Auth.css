@@ -1,0 +1,166 @@
+
+.auth-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(7px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.auth-modal {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  background: #fff;
+  padding: 45px 35px 30px;
+  text-align: center;
+  animation: authAppear 0.25s ease;
+}
+
+@keyframes authAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.auth-close {
+  position: absolute;
+  top: 17px;
+  right: 17px;
+  width: 35px;
+  height: 35px;
+  border: 0;
+  background: #f4f4f4;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.auth-logo {
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  color: #111;
+}
+
+.auth-logo span {
+  color: #e32636;
+}
+
+.auth-icon {
+  width: 65px;
+  height: 65px;
+  margin: 35px auto 20px;
+  display: grid;
+  place-items: center;
+  background: #fff0f1;
+  color: #e32636;
+  border-radius: 50%;
+}
+
+.auth-eyebrow {
+  color: #e32636;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.auth-modal h2 {
+  margin: 12px 0;
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  color: #111;
+}
+
+.auth-description {
+  max-width: 300px;
+  margin: 0 auto 30px;
+  color: #777;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.google-login {
+  width: 100%;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 1px solid #ddd;
+  background: #fff;
+  color: #222;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.google-login:hover {
+  border-color: #e32636;
+  background: #fafafa;
+}
+
+.google-login:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.google-login img {
+  width: 19px;
+  height: 19px;
+}
+
+.auth-error {
+  margin-top: 15px;
+  color: #e32636;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 30px 0 20px;
+  color: #aaa;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: #eee;
+}
+
+.auth-footer {
+  color: #999;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 480px) {
+  .auth-modal {
+    padding: 40px 22px 25px;
+  }
+
+  .auth-modal h2 {
+    font-size: 27px;
+  }
+}

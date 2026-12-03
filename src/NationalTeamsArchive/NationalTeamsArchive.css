@@ -1,0 +1,52 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap");
+.nta-page{width:100%;color:#f5f5f5;font-family:"DM Sans",sans-serif}
+.nta-heading,.nta-form-heading,.nta-upload-title,.nta-results{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.nta-eyebrow{font-size:10px;letter-spacing:2px;color:#ef4444;font-weight:800}
+.nta-heading h2{display:flex;align-items:center;gap:10px;font:800 27px Outfit,sans-serif;margin:9px 0}
+.nta-heading p{color:#929292;margin:0;font-size:13px}
+.nta-primary,.nta-secondary,.nta-icon,.nta-results button,.nta-card-actions button,.nta-image button{border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;transition:.2s}
+.nta-primary{background:#e11d2e;color:white;padding:12px 17px;border-radius:9px}
+.nta-primary:hover{background:#bd1725}
+.nta-secondary{background:#242424;color:#eee;padding:12px 17px;border-radius:9px}
+.nta-icon{width:38px;height:38px;background:#202020;color:white;border-radius:8px}
+.nta-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:25px 0}
+.nta-stats article{background:#111;border:1px solid #242424;border-radius:11px;padding:17px;display:flex;flex-direction:column;gap:5px}
+.nta-stats strong{font:800 25px Outfit}.nta-stats span{font-size:11px;color:#888}
+.nta-error{background:#351316;border:1px solid #70232b;color:#ffb5bc;padding:12px 14px;border-radius:8px;margin:15px 0;font-size:13px}
+.nta-form{background:#101010;border:1px solid #292929;border-radius:13px;padding:22px;margin-top:20px}
+.nta-form-heading{padding-bottom:18px;border-bottom:1px solid #292929;margin-bottom:20px}
+.nta-form-heading h3{font:700 21px Outfit;margin:6px 0 0}
+.nta-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.nta-fields label{display:flex;flex-direction:column;gap:8px;font-size:12px;color:#bdbdbd;font-weight:700}
+.nta-fields select,.nta-toolbar select,.nta-search input{width:100%;background:#191919;border:1px solid #333;color:#eee;border-radius:8px;padding:12px;font:500 13px "DM Sans";outline:none}
+.nta-fields select:focus,.nta-toolbar select:focus,.nta-search input:focus{border-color:#e11d2e}
+.nta-upload{margin-top:22px;border:1px solid #2d2d2d;background:#141414;border-radius:10px;padding:17px}
+.nta-upload-title strong,.nta-upload-title span{display:block}.nta-upload-title strong{font-size:14px}.nta-upload-title span{font-size:11px;color:#888;margin-top:5px}
+.nta-upload-button{background:#282828;color:#eee;border:1px solid #3b3b3b;border-radius:8px;padding:10px 13px;display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;cursor:pointer}
+.nta-upload-button input{display:none}
+.nta-image-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:17px}
+.nta-image{position:relative;min-width:0}.nta-image img{width:100%;height:145px;object-fit:cover;border-radius:8px;background:#090909}
+.nta-image button{position:absolute;right:7px;top:7px;background:#111;color:white;width:27px;height:27px;border-radius:50%}
+.nta-image small{display:block;color:#888;font-size:10px;margin-top:5px}
+.nta-empty{min-height:150px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:9px;color:#777;background:#111;border:1px dashed #333;border-radius:10px;margin-top:16px;padding:22px;text-align:center;font-size:12px}
+.nta-empty strong{color:#ddd;font-size:14px}.nta-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+.nta-toolbar{display:grid;grid-template-columns:minmax(220px,1fr) repeat(3,minmax(130px,180px));gap:10px;margin:24px 0 17px}
+.nta-search{display:flex;align-items:center;gap:9px;background:#191919;border:1px solid #333;border-radius:8px;padding:0 11px;color:#888}
+.nta-search input{border:0;padding-left:0}
+.nta-results{margin:15px 0;color:#aaa;font-size:11px;letter-spacing:1px}
+.nta-results button{background:transparent;color:#aaa;font-size:12px}
+.nta-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.nta-card{background:#111;border:1px solid #292929;border-radius:11px;overflow:hidden;min-width:0}
+.nta-card-image{height:230px;background:#080808;position:relative;display:flex;align-items:center;justify-content:center;color:#555}
+.nta-card-image>img{width:100%;height:100%;object-fit:cover}
+.nta-status,.nta-count{position:absolute;top:10px;border-radius:5px;padding:6px 8px;font-size:10px;font-weight:800;display:flex;align-items:center;gap:5px}
+.nta-status{left:10px}.nta-status.published{background:#123322;color:#75e0a1}.nta-status.draft{background:#302b19;color:#e8cb75}.nta-count{right:10px;background:#111d;color:#eee}
+.nta-card-body{padding:15px}.nta-conf{font-size:9px;color:#e35a64;font-weight:800;letter-spacing:1px}
+.nta-card-body h3{font:700 18px Outfit;margin:6px 0 11px}
+.nta-meta{display:flex;gap:8px}.nta-meta span{background:#202020;color:#bbb;border-radius:5px;padding:6px 8px;font-size:10px}
+.nta-thumbs{display:flex;gap:7px;margin-top:12px}.nta-thumbs img{width:48px;height:48px;object-fit:cover;border-radius:5px;background:#080808}
+.nta-card-actions{display:flex;gap:8px;border-top:1px solid #292929;margin-top:14px;padding-top:12px}
+.nta-card-actions button{background:#242424;color:#ddd;padding:8px 10px;border-radius:6px;font-size:11px}.nta-card-actions .nta-delete{color:#ff858d;background:#351619}
+.nta-spin{animation:nta-spin 1s linear infinite}@keyframes nta-spin{to{transform:rotate(360deg)}}
+@media(max-width:900px){.nta-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nta-toolbar{grid-template-columns:1fr 1fr}.nta-search{grid-column:1/-1}}
+@media(max-width:600px){.nta-heading{align-items:flex-start;flex-direction:column}.nta-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.nta-fields{grid-template-columns:1fr}.nta-grid{grid-template-columns:1fr}.nta-toolbar{grid-template-columns:1fr}.nta-search{grid-column:auto}.nta-image-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nta-card-image{height:260px}.nta-form{padding:15px}}

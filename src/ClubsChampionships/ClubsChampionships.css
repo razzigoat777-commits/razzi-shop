@@ -1,0 +1,775 @@
+
+/* =====================================================
+   RAZZI SHOP — CATEGORIES & TEAMS
+   PREMIUM ADMIN DASHBOARD
+===================================================== */
+
+.clubs-admin {
+  --ca-bg: #0a0a0b;
+  --ca-panel: #111113;
+  --ca-panel-soft: #161619;
+  --ca-border: rgba(255, 255, 255, 0.09);
+  --ca-muted: #85858d;
+  --ca-red: #e32636;
+  --ca-red-soft: rgba(227, 38, 54, 0.12);
+
+  width: 100%;
+  min-width: 0;
+  padding: 30px;
+  color: #f7f7f8;
+  background: var(--ca-bg);
+  border: 1px solid var(--ca-border);
+  border-radius: 16px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.clubs-admin *,
+.clubs-admin *::before,
+.clubs-admin *::after {
+  box-sizing: border-box;
+}
+
+/* ================= HEADER ================= */
+
+.clubs-admin-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 5px 0 30px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--ca-border);
+}
+
+.clubs-admin-eyebrow {
+  margin: 0 0 12px;
+  color: #ef6873;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.clubs-admin-heading h2 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(25px, 3vw, 38px);
+  line-height: 1.1;
+  font-weight: 950;
+  letter-spacing: -1.5px;
+}
+
+.clubs-admin-heading h2 span {
+  color: var(--ca-red);
+}
+
+.clubs-admin-heading > div:first-child > p:last-child {
+  margin: 13px 0 0;
+  color: var(--ca-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.clubs-admin-heading-icon {
+  width: 65px;
+  height: 65px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: linear-gradient(145deg, #ed3546, #8f1420);
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(227, 38, 54, 0.2);
+}
+
+/* ================= ALERTS ================= */
+
+.clubs-admin-error,
+.clubs-admin-notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  border-radius: 9px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.clubs-admin-error {
+  color: #ff929a;
+  background: rgba(227, 38, 54, 0.1);
+  border: 1px solid rgba(227, 38, 54, 0.3);
+}
+
+.clubs-admin-notice {
+  color: #8ce2ae;
+  background: rgba(45, 180, 100, 0.08);
+  border: 1px solid rgba(45, 180, 100, 0.2);
+}
+
+/* ================= MAIN GRID ================= */
+
+.clubs-admin-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 22px;
+}
+
+.clubs-admin-panel {
+  min-width: 0;
+  padding: 22px;
+  background: var(--ca-panel);
+  border: 1px solid var(--ca-border);
+  border-radius: 13px;
+  transition: border-color 0.2s ease;
+}
+
+.clubs-admin-panel:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* ================= PANEL TITLES ================= */
+
+.clubs-admin-panel-title {
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 22px;
+}
+
+.clubs-admin-panel-title > svg {
+  flex-shrink: 0;
+  color: var(--ca-red);
+}
+
+.clubs-admin-panel-title h3 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: #f5f5f5;
+  font-size: 11px;
+  line-height: 1.5;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.clubs-admin-panel-title > span {
+  min-width: 29px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  padding: 0 7px;
+  color: #ff8790;
+  background: var(--ca-red-soft);
+  border: 1px solid rgba(227, 38, 54, 0.2);
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+/* ================= ADD FORMS ================= */
+
+.clubs-admin-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 9px;
+  align-items: stretch;
+  padding: 14px;
+  margin-bottom: 20px;
+  background: #0b0b0d;
+  border: 1px solid var(--ca-border);
+  border-radius: 10px;
+}
+
+.clubs-admin-form .clubs-admin-kind-select {
+  grid-column: 1 / -1;
+}
+
+.clubs-admin-form input,
+.clubs-admin-form select {
+  width: 100%;
+  min-width: 0;
+  min-height: 43px;
+  padding: 0 13px;
+  color: #fff;
+  background: #171719;
+  border: 1px solid #303034;
+  border-radius: 7px;
+  outline: none;
+  font-family: inherit;
+  font-size: 12px;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.clubs-admin-form input::placeholder {
+  color: #77777e;
+}
+
+.clubs-admin-form input:focus,
+.clubs-admin-form select:focus {
+  background: #1b1b1e;
+  border-color: var(--ca-red);
+}
+
+.clubs-admin-form select {
+  cursor: pointer;
+}
+
+.clubs-admin-form select option {
+  color: #fff;
+  background: #151515;
+}
+
+.clubs-admin-form > button {
+  min-height: 43px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 15px;
+  color: #fff;
+  background: var(--ca-red);
+  border: 1px solid var(--ca-red);
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.clubs-admin-form > button:hover {
+  background: #ff394b;
+  border-color: #ff394b;
+  transform: translateY(-1px);
+}
+
+.clubs-admin-form > button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.clubs-admin-form > button.clubs-admin-cancel {
+  color: #ccc;
+  background: #29292c;
+  border-color: #3a3a3e;
+}
+
+/* ================= IMAGE UPLOAD BUTTON ================= */
+
+.clubs-admin-logo-upload {
+  min-width: 78px;
+  min-height: 43px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 12px;
+  color: #eee;
+  background: #202024;
+  border: 1px solid #39393e;
+  border-radius: 7px;
+  font-size: 10px;
+  font-weight: 850;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.clubs-admin-logo-upload:hover {
+  color: #fff;
+  background: #29292e;
+  border-color: var(--ca-red);
+}
+
+.clubs-admin-logo-upload svg {
+  color: #ff6875;
+}
+
+.clubs-admin-logo-upload input {
+  display: none;
+}
+
+/* ================= LEAGUE LIST ================= */
+
+.clubs-admin-league-list,
+.clubs-admin-club-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  max-height: 570px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.clubs-admin-league-list::-webkit-scrollbar,
+.clubs-admin-club-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.clubs-admin-league-list::-webkit-scrollbar-thumb,
+.clubs-admin-club-list::-webkit-scrollbar-thumb {
+  background: #45454b;
+  border-radius: 10px;
+}
+
+.clubs-admin-league {
+  width: 100%;
+  min-width: 0;
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px;
+  background: #171719;
+  border: 1px solid #29292e;
+  border-radius: 9px;
+  transition: 0.2s ease;
+}
+
+.clubs-admin-league:hover {
+  background: #1d1d20;
+  border-color: #44444a;
+}
+
+.clubs-admin-league.selected {
+  background: linear-gradient(
+    100deg,
+    rgba(227, 38, 54, 0.13),
+    rgba(227, 38, 54, 0.035)
+  );
+  border-color: rgba(227, 38, 54, 0.65);
+  box-shadow: inset 3px 0 0 var(--ca-red);
+}
+
+.clubs-admin-league-select {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 48px;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 10px;
+  padding: 2px 8px;
+  color: #fff;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.clubs-admin-league-select > span:nth-child(2) {
+  min-width: 0;
+  overflow: hidden;
+  color: #f3f3f4;
+  font-size: 12px;
+  font-weight: 850;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.clubs-admin-league-select small {
+  margin-top: 4px;
+  color: #898991;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+
+/* ================= LOGO FRAMES ================= */
+
+/* Same stable logo frame for leagues and clubs */
+.clubs-admin .clubs-admin-league-logo,
+.clubs-admin .clubs-admin-club-logo {
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  min-height: 48px !important;
+  max-width: 48px !important;
+  max-height: 48px !important;
+  flex: 0 0 48px !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  padding: 3px !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+
+  color: #ff6875;
+  background: #242428;
+  border: 1px solid #39393e;
+  border-radius: 9px;
+}
+
+/* Show the complete image without cropping */
+.clubs-admin .clubs-admin-league-logo img,
+.clubs-admin .clubs-admin-club-logo img {
+  position: static !important;
+  display: block !important;
+
+  width: 100% !important;
+  height: 100% !important;
+
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+
+  object-fit: contain !important;
+  object-position: center center !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+  border: 0 !important;
+}
+
+/* ================= ACTION ICON BUTTONS ================= */
+
+.clubs-admin-league > button:not(.clubs-admin-league-select),
+.clubs-admin-club > button {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  flex: 0 0 34px;
+  display: grid;
+  place-items: center;
+  color: #b9b9bf;
+  background: #242428;
+  border: 1px solid #38383e;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.clubs-admin-league > button:not(.clubs-admin-league-select):hover,
+.clubs-admin-club > button:hover {
+  color: #fff;
+  background: #343439;
+  border-color: #77777f;
+}
+
+.clubs-admin-league > button.danger,
+.clubs-admin-club > button.danger {
+  color: #ff6672;
+}
+
+.clubs-admin-league > button.danger:hover,
+.clubs-admin-club > button.danger:hover {
+  color: #fff;
+  background: var(--ca-red);
+  border-color: var(--ca-red);
+}
+
+/* Keep actions together at the far right */
+.clubs-admin .clubs-admin-league > button:not(.clubs-admin-league-select):first-of-type,
+.clubs-admin .clubs-admin-club > button:first-of-type {
+  margin-left: auto;
+}
+
+/* ================= SELECTED GROUP / IMPORT ================= */
+
+.clubs-admin-muted {
+  margin: 0 0 13px;
+  color: var(--ca-muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.clubs-admin-import {
+  width: 100%;
+  min-height: 47px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 15px;
+  margin: 13px 0;
+  color: #fff;
+  background: linear-gradient(110deg, #29292e, #1c1c20);
+  border: 1px solid #46464c;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.clubs-admin-import svg {
+  color: #ff6875;
+}
+
+.clubs-admin-import:hover {
+  background: #303035;
+  border-color: var(--ca-red);
+}
+
+.clubs-admin-import:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ================= CLUB LIST ================= */
+
+.clubs-admin-club-form {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  margin-top: 17px;
+}
+
+.clubs-admin-club {
+  width: 100%;
+  min-width: 0;
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px;
+  background: #171719;
+  border: 1px solid #29292e;
+  border-radius: 9px;
+  transition: 0.2s ease;
+}
+
+.clubs-admin-club:hover {
+  background: #1d1d20;
+  border-color: #44444a;
+}
+
+.clubs-admin-club-name {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 6px;
+  overflow: hidden;
+}
+
+.clubs-admin-club-name strong {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  color: #f2f2f3;
+  font-size: 12px;
+  font-weight: 850;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.clubs-admin-club-name small {
+  color: #85858d;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/* ================= REFRESH BUTTON ================= */
+
+.clubs-admin-refresh {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 18px;
+  margin: 23px 0 0 auto;
+  color: #ddd;
+  background: #202024;
+  border: 1px solid #39393e;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 0.7px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.clubs-admin-refresh:hover {
+  color: #fff;
+  border-color: var(--ca-red);
+}
+
+.clubs-admin-refresh:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1100px) {
+  .clubs-admin {
+    padding: 22px;
+  }
+
+  .clubs-admin-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .clubs-admin-league-list,
+  .clubs-admin-club-list {
+    max-height: 450px;
+  }
+}
+
+@media (max-width: 600px) {
+  .clubs-admin {
+    padding: 15px;
+    border-radius: 11px;
+  }
+
+  .clubs-admin-heading {
+    gap: 12px;
+    padding-bottom: 21px;
+    margin-bottom: 20px;
+  }
+
+  .clubs-admin-heading h2 {
+    font-size: 25px;
+  }
+
+  .clubs-admin-heading-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 11px;
+  }
+
+  .clubs-admin-panel {
+    padding: 14px;
+  }
+
+  .clubs-admin-panel-title {
+    gap: 8px;
+  }
+
+  .clubs-admin-panel-title h3 {
+    font-size: 9px;
+  }
+
+  .clubs-admin-form,
+  .clubs-admin-club-form {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 10px;
+  }
+
+  .clubs-admin-form > input {
+    grid-column: 1 / -1;
+  }
+
+  .clubs-admin-form .clubs-admin-kind-select {
+    grid-column: 1 / -1;
+  }
+
+  .clubs-admin-form > button {
+    padding: 0 10px;
+    font-size: 9px;
+  }
+
+  .clubs-admin-league,
+  .clubs-admin-club {
+    gap: 5px;
+    padding: 6px;
+  }
+
+  .clubs-admin-league > button:not(.clubs-admin-league-select),
+  .clubs-admin-club > button {
+    width: 30px;
+    height: 31px;
+    min-width: 30px;
+    flex-basis: 30px;
+  }
+
+  .clubs-admin-league-select {
+    column-gap: 7px;
+    padding: 2px 4px;
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+
+  .clubs-admin .clubs-admin-league-logo,
+  .clubs-admin .clubs-admin-club-logo {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    max-width: 40px !important;
+    max-height: 40px !important;
+    flex-basis: 40px !important;
+  }
+
+  .clubs-admin-club-name strong {
+    font-size: 10px;
+  }
+}
+/* =========================================
+   FIX — LEAGUE & CLUB LOGO FRAME POSITION
+========================================= */
+
+.clubs-admin-league-logo,
+.clubs-admin-club-logo {
+  position: relative !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+
+  transform: none !important;
+  margin: 0 !important;
+
+  width: 46px !important;
+  height: 46px !important;
+  min-width: 46px !important;
+  min-height: 46px !important;
+
+  flex: 0 0 46px !important;
+  align-self: center !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  border-radius: 12px !important;
+}
+
+.clubs-admin-league-logo img,
+.clubs-admin-club-logo img {
+  position: static !important;
+  display: block !important;
+
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+
+  object-fit: contain !important;
+  object-position: center !important;
+
+  padding: 4px !important;
+  margin: 0 !important;
+
+  transform: none !important;
+  box-sizing: border-box !important;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .clubs-admin-league-logo,
+  .clubs-admin-club-logo {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    flex-basis: 40px !important;
+  }
+}
